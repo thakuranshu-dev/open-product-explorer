@@ -1,4 +1,5 @@
 import { useState } from "react";
+import styles from './searchBar.module.css';
 function SearchBar({setName, onClick}){
   const [searchInput, setSearchInput] = useState('');
 
@@ -12,40 +13,25 @@ function SearchBar({setName, onClick}){
     };
 
   return(
-    <div className="searchWrapper">
+    <div className={styles.searchWrapper}>
       <form name="searchForm" >
         <input 
         type="text" 
         name="searchBar" 
         placeholder="Search by name"
-        className="searchBar"
         onChange={onInputChange} 
-        style={styles.searchBar}
+        className={styles.searchBar}
         />
 
         <button 
         type="button" 
-        className="searchBtn" 
         onClick={handleClick}
-        style={styles.searchBtn}
+        className={styles.searchBtn}
         >Search</button>
 
     </form>
     </div>
   )
-}
-
-const styles =  {
-  searchWrapper: {
-    display: "inline",
-    width: "300px",
-    height: "80px",
-  },
-  searchBar:{
-    height:"25px",
-    width:"280px"
-  },
-  
 }
 
 export {SearchBar}

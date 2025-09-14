@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import {ProductItem} from "./ProductItem"
-import {CategoryFilter} from './CategoryFilter'
-import { SearchBar } from "./SearchBar";
+import {ProductItem} from "../ProductCard/ProductCard"
+import {CategoryFilter} from '../FilterBar/CategoryFilter'
+import { SearchBar } from "../SearchBar/SearchBar";
+import styles from './productList.module.css';
 
 function ProductList(){
   const [products, setProducts] = useState([]);
@@ -17,6 +18,9 @@ function ProductList(){
       .then(resp => resp.json())
       .then((categories_list) => setCatogries(categories_list))
       .catch((e)=> console.error("Unable to fetch category lsit: ", e))
+
+    const savedFavourite = JSON.parse(localStorage.getItem("favourites")) || [];
+    setFavourites(savedFavourite);
   },[])
 
   useEffect(() => {
@@ -61,9 +65,15 @@ function ProductList(){
     });
   };
 
+  useEffect(() => {
+    const savedFavourite = JSON.parse(localStorage.getItem("favourites"))
+    if(savedFavourite !== favourites)
+      localStorage.setItem("favourites", JSON.stringify(favourites));
+  }, [favourites]);
+
   return (
-    <div className="container" style={styles.container}>
-      <div className="sub-header" style={styles.sub_header}>
+    <div className={styles.container}>
+      <div className={styles.sub_header}>
         <CategoryFilter 
         categories={categories} 
         selectedCategory={selectedCategory} 
@@ -75,7 +85,7 @@ function ProductList(){
 
       </div>
     
-      <div style={styles.grid}>
+      <div className={styles.grid}>
         {/* {Array.isArray(products) && products != [] ? products.map(product => (
           <ProductItem key={product.id} product={product} />
         )) : <p>Loading...</p>} */}
@@ -95,44 +105,5 @@ function ProductList(){
     </div>  
   );
 }
-
-const styles = {
-  container:{
-    display:"felx",
-    flexDirection:"column",
-  },
-  sub_header:{
-    position: "fixed",
-    width: "100%",
-    top: "0",
-    left:"0",
-    display: "inline-flex",
-    justifyContent: "space-evenly",
-    alignItems: "center",
-    backgroundColor:"slategray",
-  },
-  grid: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "20px",
-    padding: "20px",
-    justifyContent: "center",
-  },
-  card: {
-    width: "200px",
-    border: "1px solid #ccc",
-    borderRadius: "8px",
-    padding: "10px",
-    textAlign: "center",
-    boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
-  },
-  image: {
-    width: "100%",
-    height: "150px",
-    objectFit: "cover",
-    borderRadius: "4px",
-  }
-};
-
 
 export {ProductList};

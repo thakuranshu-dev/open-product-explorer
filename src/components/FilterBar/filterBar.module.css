@@ -1,0 +1,14 @@
+.filterBar{
+  display: inline;
+}
+.selectFilter{
+  width: 300px;
+  height: 30px;
+  font-size: 14px;
+  border: none;
+  outline: 1px solid slateblue;
+  border-radius: 4px;
+}
+select:focus{
+  outline: 2px solid aqua;
+}

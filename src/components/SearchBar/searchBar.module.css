@@ -1,0 +1,28 @@
+.searchWrapper{
+  display: inline;
+  width: 300px;
+  height: 30px;
+}
+.searchBar{
+  height:25px;
+  width:280px;
+  all:unset;
+  outline:1px solid navyblue;
+  margin-right:10px;
+  outline: 1px solid #646cff;
+  border-radius: 4px;
+  font-size: 18px;
+  text-align: start;
+  padding-inline-start: 4px;
+  
+  &::placeholder{
+    color: rgb(194, 193, 193);
+  }
+}
+.searchBtn{
+  margin-left:5px;
+  padding-block: 0.4rem;
+}
+input.searchBar:focus{
+  outline: 2px solid aqua;
+}

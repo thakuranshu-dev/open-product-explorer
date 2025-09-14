@@ -1,0 +1,36 @@
+.container{
+  display:felx;
+  flex-direction:column;
+}
+.sub_header{
+  position: fixed;
+  width: 100%;
+  height: 45px;
+  top: 0;
+  left:0;
+  display: inline-flex;
+  justify-content: space-evenly;
+  align-items: center;
+  background-color:slategray;
+}
+.grid{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 20px;
+  justify-content: center;
+}
+.card{
+  width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.image{
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 4px;
+}
